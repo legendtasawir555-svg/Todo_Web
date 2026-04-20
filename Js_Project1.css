@@ -1,0 +1,183 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+:root{
+    --bg-color: rgb(56, 55, 55);
+    --bgk-color: #000000;
+    --task-bg-color: rgb(96, 93, 93);
+    --text-color: #eae6e6;
+    --padding-inline: 2rem;   
+}
+html,
+body{
+    width: 100%;
+    height: 100%;
+}
+body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.main{
+    min-width: 100%;
+    max-width: 200%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--bgk-color);
+}
+.nav-sec{
+    position: sticky;
+    top: 0;
+    background: var(--bgk-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+    width: 100%;
+    height: 10vh;
+    padding: var(--padding-inline);
+}
+.logo{
+    font-size: 2rem;
+}
+.logo #eye-icon{
+    font-size: 1.6rem;
+}
+#add-task-btn{
+    padding: 0.5rem 0.8rem;
+    color: var(--text-color);
+    border-radius: 3px;
+    font-size: 1.1rem;
+    background: var(--bg-color);
+    border: none;
+    outline: none;
+}
+#add-task-btn:hover{
+    background: rgb(42, 41, 41);
+}
+.board{
+    flex-grow: 1;
+    width: 100%;
+    padding: 1rem 1.8rem;
+    /* background-color: red; */
+    display: flex;
+    /* flex-wrap: wrap; */
+    gap: 1.5rem;
+    justify-content: space-between;
+}
+.board .tasks{
+    background: var(--bg-color);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    width: 95%;
+    transition: all 0.2s ease-in-out;
+}
+.effect{
+    border: 3px dashed white;
+    transform: scale(1.04);
+}
+.board .tasks .heading{
+    width: 100%;
+    height: 1.6rem;
+    display: flex;
+    font-size: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    /* background: red; */
+    color: var(--text-color);
+}
+.goal{
+    margin-top: 0.5rem;
+    padding: 1rem;
+    width: 100%;
+    height: 18vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0.5rem;
+    background: var(--task-bg-color);
+    /* border: 1px solid white; */
+}
+.goal h3{
+    font-size: 1.9rem;
+    color: var(--text-color);
+}
+.goal .task-discription{
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+.goal .deletBtn{
+    align-self: flex-end;
+    font-size: 1rem;
+    margin-top: 5px;
+    background: rgb(121, 19, 19);
+    color: var(--text-color);
+    padding: 0.3rem 0.5rem;
+    border-radius: 3px;
+    border: none;
+    outline: none;
+}
+.goal .deletBtn:hover{
+    background: rgb(88, 13, 13);
+}
+
+.modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+.modal.active{
+    display: flex;
+}
+.modal .add-task-sec{
+    position: relative;
+    width: 18rem;
+    height: 15rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    padding:  1rem;
+    border-radius: 6px;
+    background-color: var(--task-bg-color);
+}
+.modal .add-task-sec input,
+.modal .add-task-sec textarea{
+    width: 100%;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    font-size: 1.7rem;
+    color: var(--text-color);
+    background: rgba(21, 21, 21, 0.756);
+    padding:  0.7rem;
+}
+.modal .add-task-sec button{
+    padding: 0.5rem 0.7rem;
+    color: var(--text-color);
+    border-radius: 3px;
+    font-size: 1.3rem;
+    background: var(--bg-color);
+    border: none;
+    outline: none;
+}
+.modal .add-task-sec button:hover{
+    background: rgb(42, 41, 41);
+}
+.modal .bg{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.5);
+}
